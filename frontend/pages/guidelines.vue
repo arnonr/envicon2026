@@ -1,10 +1,24 @@
 <script setup lang="ts">
 import { AWARD_RESULTS_PDF_PATH } from "~/utils/awards-data";
+import { PARTICIPANT_CERTIFICATES_URL } from "~/utils/conference-links";
 import { BOOK_OF_ABSTRACTS_PDF_PATH, PROGRAM_PDF_PATH } from "~/utils/program-data";
+
+interface DownloadDocument {
+  number: string;
+  title: string;
+  titleEn: string;
+  type: string;
+  icon: string;
+  accent: string;
+  downloadUrl: string;
+  viewOnlineUrl?: string;
+  isExternal?: boolean;
+  actionLabel?: string;
+}
 
 const appBaseUrl = useRuntimeConfig().app.baseURL.replace(/\/$/, "");
 
-const documents = [
+const documents: DownloadDocument[] = [
   {
     number: "01",
     title: "แบบฟอร์มบทคัดย่อ",
@@ -71,6 +85,17 @@ const documents = [
     downloadUrl: `${appBaseUrl}${AWARD_RESULTS_PDF_PATH}`,
     viewOnlineUrl: "/awards",
   },
+  {
+    number: "08",
+    title: "ใบประกาศนียบัตรผู้เข้าร่วมงานประชุมวิชาการ",
+    titleEn: "Conference Participant Certificates",
+    type: "Google Drive · โฟลเดอร์รวมไฟล์",
+    icon: "i-heroicons-academic-cap",
+    accent: "from-emerald-500 to-teal-400",
+    downloadUrl: PARTICIPANT_CERTIFICATES_URL,
+    isExternal: true,
+    actionLabel: "เปิด Google Drive",
+  },
 ];
 </script>
 
@@ -94,7 +119,7 @@ const documents = [
             เอกสารดาวน์โหลด
           </h1>
           <p class="mt-5 max-w-xl text-sm leading-relaxed text-meadow-100/80 sm:text-base">
-            เล่มรวมบทคัดย่อ ตารางนำเสนอผลงาน และแบบฟอร์มบทความสำหรับการประชุมวิชาการ
+            ใบประกาศนียบัตรผู้เข้าร่วมงาน ประกาศผลรางวัล เล่มรวมบทคัดย่อ ตารางนำเสนอผลงาน และแบบฟอร์มบทความสำหรับการประชุมวิชาการ
           </p>
         </div>
 
@@ -157,12 +182,14 @@ const documents = [
                 </NuxtLink>
                 <a
                   :href="document.downloadUrl"
-                  :download="document.downloadUrl.split('/').pop()"
-                  :aria-label="`ดาวน์โหลด ${document.title} รูปแบบ ${document.type}`"
+                  :download="document.isExternal ? undefined : document.downloadUrl.split('/').pop()"
+                  :target="document.isExternal ? '_blank' : undefined"
+                  :rel="document.isExternal ? 'noopener noreferrer' : undefined"
+                  :aria-label="document.isExternal ? `เปิด ${document.title} (${document.type})` : `ดาวน์โหลด ${document.title} รูปแบบ ${document.type}`"
                   class="inline-flex min-h-11 items-center gap-2 rounded-xl bg-meadow-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-meadow-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-meadow-500 focus-visible:ring-offset-2"
                 >
-                  ดาวน์โหลด
-                  <UIcon name="i-heroicons-arrow-down-tray" class="h-4 w-4" />
+                  {{ document.actionLabel ?? "ดาวน์โหลด" }}
+                  <UIcon :name="document.isExternal ? 'i-heroicons-arrow-top-right-on-square' : 'i-heroicons-arrow-down-tray'" class="h-4 w-4" />
                 </a>
               </div>
             </div>

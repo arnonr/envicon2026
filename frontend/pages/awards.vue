@@ -6,6 +6,7 @@ import {
   type AwardCategoryKey,
   type AwardTier,
 } from "~/utils/awards-data";
+import { PARTICIPANT_CERTIFICATES_URL } from "~/utils/conference-links";
 import { BOOK_OF_ABSTRACTS_PDF_PATH } from "~/utils/program-data";
 
 const appBaseUrl = useRuntimeConfig().app.baseURL.replace(/\/$/, "");
@@ -115,6 +116,16 @@ function getTierStyles(tier: AwardTier) {
             >
               <UIcon name="i-heroicons-book-open" class="h-4 w-4 shrink-0 text-sky-200" />
               เล่มรวมบทคัดย่อฉบับเต็ม (158 หน้า)
+            </a>
+            <a
+              :href="PARTICIPANT_CERTIFICATES_URL"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-300/40 bg-emerald-500/20 px-4 py-2.5 text-xs sm:text-sm font-bold text-white transition-all hover:bg-emerald-500/30"
+            >
+              <UIcon name="i-heroicons-academic-cap" class="h-4 w-4 shrink-0 text-emerald-200" />
+              ใบประกาศนียบัตรผู้เข้าร่วมงาน (Google Drive)
+              <UIcon name="i-heroicons-arrow-top-right-on-square" class="h-3.5 w-3.5 shrink-0 opacity-80" />
             </a>
             <div class="grid grid-cols-2 gap-2 pt-1">
               <NuxtLink

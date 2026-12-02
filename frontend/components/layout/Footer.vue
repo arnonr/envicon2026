@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import { PARTICIPANT_CERTIFICATES_URL } from "~/utils/conference-links";
+</script>
+
 <template>
   <footer class="bg-gray-900 text-gray-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -17,6 +21,17 @@
           <h3 class="text-white font-bold text-lg mb-4">ลิงก์ด่วน</h3>
           <ul class="space-y-2 text-sm">
             <li><NuxtLink to="/awards" class="hover:text-primary-400 transition-colors">ประกาศผลรางวัลการนำเสนอ</NuxtLink></li>
+            <li>
+              <a
+                :href="PARTICIPANT_CERTIFICATES_URL"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 hover:text-primary-400 transition-colors"
+              >
+                ใบประกาศนียบัตรผู้เข้าร่วมงาน
+                <UIcon name="i-heroicons-arrow-top-right-on-square" class="w-3.5 h-3.5 opacity-75" />
+              </a>
+            </li>
             <li><NuxtLink to="/about" class="hover:text-primary-400 transition-colors">เกี่ยวกับการประชุม</NuxtLink></li>
             <li><NuxtLink to="/program" class="hover:text-primary-400 transition-colors">โปรแกรมการประชุม (12–13 พ.ย.)</NuxtLink></li>
             <li><NuxtLink to="/important-dates" class="hover:text-primary-400 transition-colors">กำหนดการสำคัญและสถานที่</NuxtLink></li>

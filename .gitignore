@@ -12,3 +12,7 @@ mysql_data/
 .claude/
 .playwright-mcp/
 book-of-abstracts-export/
+envicon2026-full-paper-submissions/
+envicon2026-full-paper-submissions*.zip
+full-paper-blind/
+full-paper-export/

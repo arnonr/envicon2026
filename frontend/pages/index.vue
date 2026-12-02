@@ -69,6 +69,16 @@
             ประกาศผลรางวัลการนำเสนอ
           </NuxtLink>
           <a
+            :href="PARTICIPANT_CERTIFICATES_URL"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 font-bold text-white text-base sm:text-lg shadow-2xl shadow-emerald-950/40 hover:from-emerald-400 hover:to-teal-400 hover:scale-[1.04] hover:-translate-y-0.5 transition-all duration-300"
+          >
+            <UIcon name="i-heroicons-academic-cap" class="w-5 h-5" />
+            ใบประกาศนียบัตรผู้เข้าร่วมงาน
+            <UIcon name="i-heroicons-arrow-top-right-on-square" class="w-4 h-4 opacity-85" />
+          </a>
+          <a
             :href="bookOfAbstractsPdfUrl"
             download="TSHE-CON-2026-Book-of-Abstracts.pdf"
             class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl border-2 border-meadow-300/75 bg-meadow-500/25 backdrop-blur-md text-white font-bold text-base sm:text-lg hover:bg-meadow-500/35 hover:border-meadow-200 hover:scale-[1.02] transition-all duration-300 shadow-lg shadow-meadow-950/20">
@@ -88,6 +98,42 @@
         class="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-white/50 hero-fade hero-fade--7">
         <span class="text-xs tracking-[0.2em] uppercase font-medium">Scroll</span>
         <div class="w-px h-8 bg-gradient-to-b from-white/60 to-transparent scroll-line" />
+      </div>
+    </section>
+
+    <!-- ═══════════ PARTICIPANT CERTIFICATES — Google Drive Banner ═══════════ -->
+    <section id="certificates-section" class="relative py-8 sm:py-10 bg-gradient-to-b from-meadow-50/70 to-amber-50/60 border-b border-meadow-100">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="rounded-3xl border border-emerald-200 bg-white shadow-lg shadow-meadow-950/5 p-6 sm:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+          <div class="flex items-start gap-4">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700 ring-1 ring-emerald-200">
+              <UIcon name="i-heroicons-academic-cap" class="h-6 w-6" />
+            </div>
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 border border-emerald-200 text-emerald-900 text-xs font-bold uppercase tracking-[0.18em] mb-2">
+                <UIcon name="i-heroicons-academic-cap" class="w-3.5 h-3.5 text-emerald-700" />
+                Participant Certificates · TSHE-CON 2026
+              </div>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-meadow-950">
+                ใบประกาศนียบัตรผู้เข้าร่วมงานประชุมวิชาการ
+              </h2>
+              <p class="text-stone-600 mt-1.5 text-sm sm:text-base leading-relaxed">
+                ผู้เข้าร่วมงานประชุมวิชาการระดับชาติ สมาคมสถาบันอุดมศึกษาสิ่งแวดล้อมไทย ครั้งที่ 5 สามารถค้นหาและดาวน์โหลดใบประกาศนียบัตรได้ผ่าน Google Drive
+              </p>
+            </div>
+          </div>
+
+          <a
+            :href="PARTICIPANT_CERTIFICATES_URL"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold text-sm sm:text-base shadow-md shadow-emerald-900/15 hover:from-emerald-500 hover:to-teal-500 transition-all shrink-0"
+          >
+            <UIcon name="i-heroicons-academic-cap" class="w-5 h-5" />
+            ดาวน์โหลดใบประกาศนียบัตร (Google Drive)
+            <UIcon name="i-heroicons-arrow-top-right-on-square" class="w-4 h-4 opacity-90" />
+          </a>
+        </div>
       </div>
     </section>
 
@@ -843,6 +889,7 @@
 
 <script setup lang="ts">
 import { AWARD_RESULTS_PDF_PATH, awardCategories } from "~/utils/awards-data";
+import { PARTICIPANT_CERTIFICATES_URL } from "~/utils/conference-links";
 import { BOOK_OF_ABSTRACTS_PDF_PATH, PROGRAM_PDF_PATH } from "~/utils/program-data";
 
 const appBaseUrl = useRuntimeConfig().app.baseURL.replace(/\/$/, "");
